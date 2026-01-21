@@ -41,3 +41,75 @@ class GestorDeTareas{
 }
 
 // DOM 
+const input = document.getElementById("taskInput");
+const botonAgregar = document.getElementById("addTskBtn");
+const lista = document.getElementById("taskList");
+const error = document.getElementById("errorMessage");
+
+const gestor = new GestorDeTareas();
+
+// Renderizar Tareas
+const renderTareas = () => {
+    lista.innerHTML = "";
+
+    gestor.obtenerTareas().forEach(tarea => {
+        const li = document.createElement("li");
+
+        li.innerHTML = `
+            <span class="${tarea.completada ? "tarea-completa" : ""}">
+                ${tarea.nombre}
+            </span>
+            <div>
+                <button onclick="editarTarea(${tarea.id})">Editar</button>
+                <button onclick="eliminarTarea(${tarea.id})">Eliminar</button>
+            </div>
+        `;
+
+        li.querySelector("span").addEventListener("click", () => {
+            tarea.toggleEstado();
+            gestor.guardar();
+            renderTareas();
+        });
+
+        lista.appendChild(li);
+    });
+};
+
+// Agregar Tarea 
+botonAgregar.addEventListener("click", () => {
+    const texto = input.value.trim();
+
+    if (texto === ""){
+        error.textContent = "No puedes agregar una tarea vacía.";
+        return;
+    }
+
+    error.textContent = "";
+    const nuevaTarea = new Tarea(texto);
+    gestor.agregarTarea(nuevaTarea);
+        input.value = "";
+        renderTareas();
+});
+
+// Editar tarea 
+window.editarTarea = (id) => {
+    const tarea = gestor.tareas.find(t => t.id === id);
+    if (!tarea) return;
+
+    const nuevoNombre = prompt("Editar tarea:", tarea.nombre);
+
+    if (nuevoNombre && nuevoNombre.trim() !== "") {
+        tarea.editar(nuevoNombre.trim());
+        gestor.guardar();
+        renderTareas();
+    }
+};
+
+// Eliminar Tareas 
+window.eliminarTarea = (id) => {
+    gestor.eliminarTarea(id);
+    renderTareas();
+};
+
+// Cargar Tareas al Inicio 
+renderTareas();
