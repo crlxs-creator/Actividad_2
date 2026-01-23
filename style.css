@@ -20,7 +20,7 @@ body {
     background: var(--bg);
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     padding: clamp(12px, 4vw, 40px);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--text);
@@ -95,6 +95,9 @@ ul {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 6px;
 }
 
 /* Tarea Responsiva */

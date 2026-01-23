@@ -52,18 +52,18 @@ const gestor = new GestorDeTareas();
 const renderTareas = () => {
     lista.innerHTML = "";
 
-    gestor.obtenerTareas().forEach(tarea => {
+    gestor.obtenerTareas().forEach((tarea, index) => {
         const li = document.createElement("li");
 
         li.innerHTML = `
             <span class="${tarea.completada ? "tarea-completa" : ""}">
-                ${tarea.nombre}
-            </span>
-            <div>
-                <button onclick="editarTarea(${tarea.id})">Editar</button>
-                <button onclick="eliminarTarea(${tarea.id})">Eliminar</button>
-            </div>
-        `;
+            ${index + 1}. ${tarea.nombre}
+        </span>
+        <div>
+            <button onclick="editarTarea(${tarea.id})">Editar</button>
+            <button onclick="eliminarTarea(${tarea.id})">Eliminar</button>
+        </div>
+    `;
 
         li.querySelector("span").addEventListener("click", () => {
             tarea.toggleEstado();
