@@ -1,0 +1,155 @@
+/* Variables */
+:root {
+    --bg: #f4f4f4;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --danger: #dc2626;
+    --text: #1f2937;
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body centrado */
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(12px, 4vw, 40px);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+}
+
+/* Contenedor */
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--card);
+    padding: clamp(16px, 4vw, 32px);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Titulo */
+h1 {
+    text-align: center;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    margin-bottom: 1.5rem;
+}
+
+/* Input y boton */
+.input-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+input {
+    flex: 1 1 220px;
+    padding: 14px;
+    font-size: 1rem;
+    border-radius: var(--radius);
+    border: 1px solid #d1d5db;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+button {
+    flex: 1 1 140px;
+    padding: 14px;
+    font-size: 1rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    background: var(--primary);
+    color: white;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover {
+    transform: scale(1.03);
+    opacity: 0.95;
+}
+
+/* Mensaje de Error */
+.error {
+    margin-top: 10px;
+    text-align: center;
+    color: var(--danger);
+    font-size: 0.95rem;
+}
+
+/* Lista de Tareas */
+ul {
+    list-style: none;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* Tarea Responsiva */
+li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9fafb;
+    padding: 14px;
+    border-radius: var(--radius);
+}
+
+/* Texto de tarea */
+li span {
+    flex: 1 1 200px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Estado Completado */
+.tarea-completa {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Botones de accion */
+li div {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+li div button {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
+li div button:last-child {
+    background: var(--danger);
+}
+
+/* Responsive */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .container {
+        max-width: 900px;
+    }
+}
