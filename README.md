@@ -1,87 +1,225 @@
-#  Gestor de Tareas 
+# Ejercicios de DOM con JavaScript
+Este repositorio contiene una serie de ejercicios prácticos enfocados en el uso de **JavaScript y el DOM**.  
+Los ejemplos incluyen validación de formularios, manipulación de texto, cálculos básicos y respuestas dinámicas a eventos del usuario.
 
-Una aplicación web moderna y funcional diseñada para gestionar pendientes diarios. El proyecto utiliza un enfoque de **Programación Orientada a Objetos** y asegura la persistencia de datos mediante el uso del almacenamiento local del navegador (**LocalStorage**).
-
----
-
-## Funcionalidades Principales
-
-* **Persistencia Total:** Las tareas se guardan automáticamente y no se pierden al cerrar o recargar el navegador.
-* **Gestión Completa (CRUD):** Permite crear, leer, editar y eliminar tareas de forma sencilla.
-* **Interfaz Responsiva:** Diseño adaptativo que funciona en dispositivos móviles, tablets y computadoras de escritorio.
-* **Validación de Errores:** Control de entradas vacías para mantener una lista limpia.
-
----
-
-## Arquitectura y Código Clave
-
-El programa se basa en la separación de responsabilidades, dividiendo la lógica de los objetos de la manipulación visual del DOM.
-
-### 1. Modelo de Datos (`Class Tarea`)
-Cada tarea es un objeto independiente con un ID único basado en el tiempo, lo que permite identificarlas y manipularlas sin errores.
-
+## 1. Suma de dos números con validación 
+**Código**
 ```javascript
-class Tarea {
-    constructor(nombre, completada = false) {
-        this.id = Date.now(); 
-        this.nombre = nombre;
-        this.completada = completada;
-    }
+document.getElementById('btnSumar').addEventListener('click', () => {
+    const a = document.getElementById('numA').value;
+    const b = document.getElementById('numB').value;
+    const res = document.getElementById('resultadoSuma');
 
-    toggleEstado() {
-        this.completada = !this.completada; // Cambia entre completado y pendiente
+    if (a === "" || b === "") {
+        res.textContent = "Error: Ingresa ambos números.";
+        res.style.color = "red";
+    } else if (isNaN(a) || isNaN(b)) {
+        res.textContent = "Error: Los valores deben ser numéricos.";
+        res.style.color = "red";
+    } else {
+        const suma = parseFloat(a) + parseFloat(b);
+        res.textContent = `Resultado: ${suma}`;
+        res.style.color = "black";
     }
-}
+});
 ```
-### 2. Gestión de Datos (`Class GestorDeTareas`)
-Esta clase centraliza la lógica de almacenamiento. Su función principal es servir de puente entre la aplicación y el 
-localsotrage, garantizando que los datos persistan incluso si el usuario refresca la pagina o cierra el navegador. 
+**Salida**
+![Ejercicio 1](images/1.png)
+
+## 2. Calculadora de IMC
+**Código**
 ```javascript
-class GestorDeTareas {
-    constructor() {
-        // Carga tareas previas de localStorage o inicia un array vacío si no hay datos
-        this.tareas = JSON.parse(localStorage.getItem("tareas")) || [];
-    }
+document.getElementById('btnIMC').addEventListener('click', () => {
+    const peso = parseFloat(document.getElementById('peso').value);
+    const altura = parseFloat(document.getElementById('altura').value);
+    const res = document.getElementById('imcResultado');
 
-    guardar() {
-        // Convierte el array de objetos a una cadena JSON para su almacenamiento
-        localStorage.setItem("tareas", JSON.stringify(this.tareas));
-    }
+    if (peso > 0 && altura > 0) {
+        const imc = (peso / (altura ** 2)).toFixed(2);
+        let cat = "";
 
-    obtenerTareas() {
-        return this.tareas;
+        if (imc < 18.5) cat = "Bajo peso";
+        else if (imc <= 24.9) cat = "Normal";
+        else if (imc <= 29.9) cat = "Sobrepeso";
+        else cat = "Obesidad";
+
+        res.textContent = `IMC: ${imc} (${cat})`;
+    } else {
+        res.textContent = "Por favor, ingresa valores válidos.";
     }
-}
+});
 ```
+**Salida**
+![Ejercicio 2](images/2.png)
 
-### 3. Manipulación del DOM (`renderTareas`)
-La función **renderTareas** actua como el motor de renderizado de la aplicación.Se encarga de transformar los datos almacenados 
-en elementos visuales dentro del **DOM**
-
-**Proceso de Renderizado:**
-**Limpieza:** Se vacía el contenedor lista.innerHTML = "" para evitar que las tareas se dupliquen cada vez que se actualiza la vista.
-
-**Iteración:** Recorre el arreglo de tareas obtenido del gestor.
-
-**Inyección de HTML:** Crea elementos <li> dinámicamente, aplicando clases CSS condicionales (como tarea-completa) según el estado de la tarea.
+## 3. Cuenta caracteres y muestra alerta al llegar al límite
+**Código** 
 ```javascript
-const renderTareas = () => {
-    lista.innerHTML = ""; // Limpia la lista para evitar duplicados
+const textarea = document.getElementById("mensaje");
+const contador = document.getElementById("contador");
+const alerta = document.getElementById("alerta");
 
-    gestor.obtenerTareas().forEach((tarea, index) => {
-        const li = document.createElement("li");
-        
-        // Estructura interna de la tarea con botones de acción
-        li.innerHTML = `
-            <span class="${tarea.completada ? "tarea-completa" : ""}">
-                ${index + 1}. ${tarea.nombre}
-            </span>
-            <div>
-                <button onclick="editarTarea(${tarea.id})">Editar</button>
-                <button onclick="eliminarTarea(${tarea.id})">Eliminar</button>
-            </div>
-        `;
-        lista.appendChild(li);
+textarea.addEventListener("input", () => {
+    const longitud = textarea.value.length;
+    contador.textContent = `${longitud} / 100`;
+
+    alerta.textContent = longitud === 100 ? "Has llegado al límite" : "";
+});
+```
+**Salida**
+![Ejercicio 3](images/3.png)
+
+## 4. Filtra una lista por texto 
+```javascript
+const filtro = document.getElementById("filtro");
+const items = document.querySelectorAll("#listaNombres li");
+const mensaje = document.getElementById("mensajeFiltro");
+
+filtro.addEventListener("input", () => {
+    const texto = filtro.value.toLowerCase();
+    let coincidencias = 0;
+
+    items.forEach(li => {
+        if (li.textContent.toLowerCase().includes(texto)) {
+            li.style.display = "";
+            coincidencias++;
+        } else {
+            li.style.display = "none";
+        }
     });
-};
+
+    mensaje.textContent = coincidencias === 0 ? "No se encontraron resultados" : "";
+});
 ```
+**Salida**
+![Ejercicio 4](images/4.png)
+![Ejercicio 4]( images/4.1.png)
+
+## 5. Formatea nombre completo
+**Código**
+```javascript
+document.getElementById("btnFormatear").addEventListener("click", () => {
+    const nombre = document.getElementById("nombre").value.trim();
+    const apP = document.getElementById("apellidoPaterno").value.trim();
+    const apM = document.getElementById("apellidoMaterno").value.trim();
+    const salida = document.getElementById("nombreCompleto");
+
+    if (!nombre || !apP) {
+        salida.textContent = "Error: Ingresa al menos nombre y apellido paterno.";
+        return;
+    }
+
+    salida.textContent = `${apP} ${apM}, ${nombre}`;
+});
+```
+**Salida**
+![Ejercicio 5](images/5.png)
+
+## 6. Convierte minutos a horas y minutos
+**Codigo**
+```javascript
+document.getElementById("btnConvertir").addEventListener("click", () => {
+    const min = parseInt(document.getElementById("minutos").value);
+    const salida = document.getElementById("tiempoResultado");
+
+    if (isNaN(min) || min < 0) {
+        salida.textContent = "Error: Ingresa un número de minutos válido.";
+        return;
+    }
+
+    const horas = Math.floor(min / 60);
+    const minutos = min % 60;
+
+    salida.textContent = `${horas} horas ${minutos} minutos`;
+});
+```
+**Salida**
+![Ejercicio 6](images/6.png)
+
+## 7. Valida email básico
+**Código**
+```javascript
+document.getElementById("btnEmail").addEventListener("click", () => {
+    const email = document.getElementById("email").value;
+    const salida = document.getElementById("emailResultado");
+
+    if (!email) {
+        salida.textContent = "Ingresa un email";
+        return;
+    }
+
+    if (!email.includes("@") || !email.includes(".")) {
+        salida.textContent = "Email no válido";
+        return;
+    }
+
+    salida.textContent = "Email válido";
+});
+```
+**Salida**
+![Ejercicio 7](images/7.png)
+![Ejercicio 7](images/7.1.png)
+
+## 8. Calcula promedio y estado
+**Código**
+```javascript
+document.getElementById("btnPromedio").addEventListener("click", () => {
+    const calificaciones = [
+        parseFloat(cal1.value),
+        parseFloat(cal2.value),
+        parseFloat(cal3.value)
+    ];
+
+    if (calificaciones.some(c => isNaN(c) || c < 0 || c > 100)) {
+        promedioResultado.textContent = "Error: Las calificaciones deben estar entre 0 y 100.";
+        return;
+    }
+
+    const promedio = calificaciones.reduce((a, b) => a + b) / 3;
+    const estado = promedio >= 70 ? "Aprobado" : "Reprobado";
+
+    promedioResultado.textContent = `Promedio: ${promedio.toFixed(2)} (${estado})`;
+});
+```
+**Salida**
+![Ejercico 8](images/8.png)
+
+## 9. Convertidor de texto 
+**Código**
+```javascript
+const texto = document.getElementById("textoOriginal");
+const salida = document.getElementById("textoResultado");
+
+mayus.onclick = () => salida.textContent = texto.value.toUpperCase();
+minus.onclick = () => salida.textContent = texto.value.toLowerCase();
+longitud.onclick = () => salida.textContent = `Longitud: ${texto.value.length} caracteres`;
+```
+**Salida**
+![Ejercicio 9](images/Mayus9.png)
+![Ejercicio 9](images/Minus9.png)
+![Ejercicio 9](images/Long9.png)
+
+## 10. Calcula el precio final con descuento 
+**Código**
+```javascript
+document.getElementById("btnDescuento").addEventListener("click", () => {
+    const precio = parseFloat(document.getElementById("precio").value);
+    const desc = parseFloat(document.getElementById("descuento").value);
+    const salida = document.getElementById("descuentoResultado");
+
+    if (precio <= 0) {
+        salida.textContent = "Error: El precio debe ser mayor que 0.";
+        return;
+    }
+
+    if (desc < 0 || desc > 100) {
+        salida.textContent = "Error: El descuento debe estar entre 0 y 100.";
+        return;
+    }
+
+    const final = precio * (1 - desc / 100);
+    salida.textContent = `Precio original: ${precio} | Descuento: ${desc}% | Precio final: ${final}`;
+});
+```
+**Salida**
+![Ejercicio 10](images/10.png)
